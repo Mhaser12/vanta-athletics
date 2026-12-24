@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update sitemap URL after connecting your production domain
+Sitemap: https://vantaathletics.com/sitemap.xml

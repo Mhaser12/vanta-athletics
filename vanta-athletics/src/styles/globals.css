@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --vanta-container: 1280px;
+    --vanta-bg: #101010;
+    --vanta-secondary: #181818;
+    --vanta-card: #202020;
+    --vanta-text: #F5F5F2;
+    --vanta-muted: #A0A0A0;
+    --vanta-accent: #C5F443;
+    --vanta-border: #303030;
+  }
+
+  html {
+    background-color: var(--vanta-bg);
+    color: var(--vanta-text);
+    font-family: 'Space Grotesk', 'Sora', sans-serif;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--vanta-bg);
+    overflow-x: hidden;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  ::selection {
+    background-color: var(--vanta-accent);
+    color: var(--vanta-bg);
+  }
+}
+
+.vanta-container {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .vanta-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .vanta-container {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-vanta-marquee {
+    animation: none !important;
+  }
+}
+
+@keyframes vanta-marquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-vanta-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: vanta-marquee 30s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-vanta-marquee {
+  animation-play-state: paused;
+}
+
+/* Industrial Police / Caution Hazard Stripes */
+.vanta-hazard-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #F5C518 0px,
+    #F5C518 22px,
+    #101010 22px,
+    #101010 44px
+  );
+}
